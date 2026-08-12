@@ -1,3 +1,5 @@
+
+
 # Performance optimizations for iOS apps
 
 This is the companion code to [my talk at the Telecommunications School at the University of Málaga on performance optimizations for iOS apps last 21/01/2021](https://www.uma.es/etsi-de-telecomunicacion/noticias/conferencia-optimizacion-de-apps-ios-consideraciones-basicas-y-casos-practicos/).
@@ -80,7 +82,7 @@ Not all optimizations are obtained through sophisticated techniques. Some are ju
 
 In this case, we realize that the server actually offers low- and high-res images for the posters, so it's only natural that we use the low-res ones for the list view and the high-res ones for the poster detail. This is typical of CDN services, that tend to offer a range of sizes for consumption by different use cases.
 
-Note that we start wit the low-res image in the poster detail and fade into the high-res image as soon as it becomes available. Again the animation works to hide latency and only the keenest eyes would notice that the image in the poster detail started less sharp that it actually ends up being.
+Note that we start with the low-res image in the poster detail and fade into the high-res image as soon as it becomes available. Again the animation works to hide latency and only the keenest eyes would notice that the image in the poster detail started less sharp that it actually ends up being.
 
 Also notice that this only happens on the first fetch, since we are locally storying the image for immediate reuse for subsequent uses.
 
@@ -109,10 +111,3 @@ We have gone now a long way to improve the user experience for this screen, with
 We could apply again the latency-hiding technique by adding an animation to slide the content from below with a slight bounce, while dropping the profile image from the top. The loading animation of the images now blends with these initial animations, almost giving the impression that the progressive disclosure of content is part of the design.
 
 I don't necessarily recommend applying this change, since such a bold animation has to blend in with the app character and should to be consistent across the app. However, if the app's mood is dynamic and snappy, then it could fit in quite nicely and further reduce perceived waiting times.
-
-
-
-
-
-
-
